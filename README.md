@@ -86,4 +86,9 @@ cd AlwaysDive
 
 功能依赖 Skydive 暴露的 macOS 辅助功能控件。客户端升级、焦点转移和网络状态都可能影响交付。实机分阶段验证中，曾观察到原输入框接收定向按键并清空草稿，语音仍保持连接。未独立确认服务端回复。输入框清空只说明客户端消费了文字。
 
-本项目与 OpenAI 及 Skydive 的提供方没有隶属或背书关系。项目代码采用 [MIT 许可证](LICENSE)。模型和服务另有使用条款，见[第三方说明](THIRD_PARTY_NOTICES.md)。
+本项目与 OpenAI 及 Skydive 的提供方没有隶属或背书关系。模型和服务另有使用条款，见[第三方说明](THIRD_PARTY_NOTICES.md)。
+
+## 开源协议与友链
+
+- 许可协议：[MIT](LICENSE)
+- 友情链接：[LINUX DO](https://linux.do/)
