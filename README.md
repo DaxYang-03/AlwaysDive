@@ -1,10 +1,23 @@
 # AlwaysDive
 
-在 Mac 上说一句话，让 Skydive 接手需要它完成的事。
+**让 Skydive 全天候待命，指令只说一遍。**
 
-AlwaysDive 常驻菜单栏，把麦克风里的语音转成文字，再由模型判断这句话是否在向 Skydive 下指令。识别为指令后，应用会尝试直接写入 Skydive 的输入框并提交。日常聊天也可能被误判，首次使用建议先在“判断”中试几句话。
+让 Skydive 一直开麦，哪怕你没说话，[也会消耗额度](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac)。和同事聊天时，一句随口说的话也可能被当成任务。
+
+AlwaysDive 是 Mac 菜单栏里的语音助手。开启监听后，它替 Skydive 在后台待命。你问同事“PDF 放哪儿了？”或者随口哼两句，它会尽量跳过。说一句“把这份 PDF 保存到桌面”，AlwaysDive 就会唤起 Skydive 并转交指令，不用等窗口弹出再说一遍。
+
+**只有 AlwaysDive 在听时，不消耗 Skydive 额度。** Skydive 开始收听、接收文字或执行任务后，仍会计入用量。语音转写和指令判断都能在本机完成，默认使用云端服务，可能另行计费。
 
 **[下载 v0.1.14 · Apple 芯片 ZIP](https://github.com/DaxYang-03/AlwaysDive/releases/download/v0.1.14/AlwaysDive-v0.1.14-macos-arm64.zip)** · [校验值](https://github.com/DaxYang-03/AlwaysDive/releases/download/v0.1.14/SHA256SUMS) · [版本记录](CHANGELOG.md)
+
+<p align="center">
+  <a href="https://github.com/DaxYang-03/AlwaysDive/releases/download/v0.1.14/AlwaysDive-vertical.mp4"><img src="media/vertical.webp" width="23%" alt="竖屏短片，点击下载有声 MP4"></a>
+  <a href="https://github.com/DaxYang-03/AlwaysDive/releases/download/v0.1.14/AlwaysDive-screencast-1080p.mp4"><img src="media/screencast.webp" width="73%" alt="横屏录屏，点击下载有声 MP4"></a>
+</p>
+
+**下载有声 MP4** · [竖屏短片 · 13.5 秒](https://github.com/DaxYang-03/AlwaysDive/releases/download/v0.1.14/AlwaysDive-vertical.mp4) · [横屏录屏 · 18.5 秒](https://github.com/DaxYang-03/AlwaysDive/releases/download/v0.1.14/AlwaysDive-screencast-1080p.mp4)
+
+演示含剪辑或合成片段，并非全程实录。
 
 ## 安装
 
@@ -22,7 +35,7 @@ shasum -a 256 -c SHA256SUMS
 
 ## 第一次使用
 
-需要分别配置**语音转写**和**指令判断**。这两项可以独立选择本地或云端。默认配置使用云端预设，安装包不提供服务密钥。
+先分别配置**语音转写**和**指令判断**。两项可独立选择本地或云端，安装包不附服务密钥。模型可能误判，建议打开监听前先在“判断”里试几句话。
 
 | 设置页 | 操作 |
 | --- | --- |
