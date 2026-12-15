@@ -1,0 +1,44 @@
+# SwiftPM, Xcode and local bundles
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/
+*.xcuserstate
+xcuserdata/
+*.dSYM/
+*.app/
+dist/
+*.dmg
+*.pkg
+*.zip
+
+# Credentials and developer-specific configuration
+.env
+.env.*
+*.env
+*.local
+*.key
+*.pem
+*.p12
+*.mobileprovision
+*.provisionprofile
+
+# Generated data, recordings and local models
+*.log
+*.jsonl
+*.wav
+*.pcm
+*.m4a
+*.onnx
+*.safetensors
+models/
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+
+# Local artifacts and macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride

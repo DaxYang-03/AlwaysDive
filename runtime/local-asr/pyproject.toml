@@ -1,0 +1,32 @@
+[project]
+name = "alwaysdive-local-asr"
+version = "0.1.0"
+description = "Lightweight local ASR and VAD sidecar HTTP server for AlwaysDive"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "python-multipart>=0.0.12",
+    "numpy>=1.26.0",
+    "certifi>=2024.0.0",
+    "truststore>=0.10.0",
+]
+
+[project.optional-dependencies]
+sherpa = [
+    "sherpa-onnx>=1.11.0",
+]
+mlx = [
+    "mlx-audio>=0.2.0",
+    "huggingface-hub>=0.27.0",
+]
+whisper = [
+    "faster-whisper>=1.1.0",
+]
+
+[project.scripts]
+alwaysdive-local-asr = "server:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
