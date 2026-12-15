@@ -15,7 +15,7 @@ AlwaysDive 是 Mac 菜单栏里的语音助手。开启监听后，它替 Skydiv
   <a href="https://github.com/DaxYang-03/AlwaysDive/releases/download/v0.1.14/AlwaysDive-screencast-1080p.mp4"><img src="media/screencast.webp" width="73%" alt="横屏录屏，点击下载有声 MP4"></a>
 </p>
 
-**下载有声 MP4** · [竖屏短片 · 13.5 秒](https://github.com/DaxYang-03/AlwaysDive/releases/download/v0.1.14/AlwaysDive-vertical.mp4) · [横屏录屏 · 18.5 秒](https://github.com/DaxYang-03/AlwaysDive/releases/download/v0.1.14/AlwaysDive-screencast-1080p.mp4)
+**下载有声 MP4** · [竖屏短片 · 13.5 秒](https://github.com/DaxYang-03/AlwaysDive/releases/download/v0.1.14/AlwaysDive-vertical.mp4) · [横屏录屏 · 18.5 秒](https://github.com/DaxYang-03/AlwaysDive/releases/download/v0.1.14/AlwaysDive-screencast-1080p.mp4) · [查看 X 原帖](https://x.com/paradax/status/2132838818323816918?s=19)
 
 演示含剪辑或合成片段，并非全程实录。
 
