@@ -31,10 +31,12 @@ cd "$ROOT_DIR"
 
 if [[ "$SKIP_BUILD" -eq 0 ]]; then
   echo "[bundle-app] Building SwiftPM targets ($BUILD_CONFIG)..."
-  # Build the package from a clean checkout without embedding its absolute path.
-  swift build -c "$BUILD_CONFIG" \
-    -Xswiftc -debug-prefix-map -Xswiftc "$ROOT_DIR=/AlwaysDive" \
-    -Xswiftc -file-prefix-map -Xswiftc "$ROOT_DIR=/AlwaysDive"
+  if [[ "$BUILD_CONFIG" == "release" ]]; then
+    # Avoid embedding the build machine's checkout path in a shared binary.
+    swift build -c release -Xswiftc -gnone -Xswiftc -file-prefix-map -Xswiftc "$ROOT_DIR=/AlwaysDive"
+  else
+    swift build -c debug
+  fi
 fi
 
 BIN_DIR="$(swift build -c "$BUILD_CONFIG" --show-bin-path)"
@@ -52,12 +54,26 @@ stamp_build_version() {
       -output "$binary_path" \
       "$binary_path"
   fi
+  # Remove linker debug-map paths before signing a distributable binary.
+  if [[ "$BUILD_CONFIG" == "release" ]]; then
+    /usr/bin/strip -S "$binary_path"
+  fi
 }
 
 sign_item() {
   local target_path="$1"
   local identifier="$2"
   codesign --force --sign "$SIGN_IDENTITY" --identifier "$identifier" "$target_path"
+}
+
+copy_notices() {
+  local destination="$1/Contents/Resources"
+  local file
+  for file in LICENSE THIRD_PARTY_NOTICES.md; do
+    if [[ -f "$ROOT_DIR/$file" ]]; then
+      cp "$ROOT_DIR/$file" "$destination/$file"
+    fi
+  done
 }
 
 # 1. Assemble AlwaysDive.app
@@ -140,6 +156,7 @@ cat > "$ALWAYSDIVE_APP/Contents/Info.plist" <<'EOF'
 </plist>
 EOF
 
+copy_notices "$ALWAYSDIVE_APP"
 plutil -lint "$ALWAYSDIVE_APP/Contents/Info.plist" >/dev/null
 sign_item "$ALWAYSDIVE_APP" "com.alwaysdive.app"
 codesign --verify --deep --strict "$ALWAYSDIVE_APP"
@@ -189,6 +206,7 @@ cat > "$MOCK_APP/Contents/Info.plist" <<'EOF'
 </plist>
 EOF
 
+copy_notices "$MOCK_APP"
 plutil -lint "$MOCK_APP/Contents/Info.plist" >/dev/null
 sign_item "$MOCK_APP" "com.alwaysdive.mockskydive"
 codesign --verify --deep --strict "$MOCK_APP"
